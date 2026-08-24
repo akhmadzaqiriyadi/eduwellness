@@ -65,6 +65,7 @@ const galleryImages = [
   '/galeri/galery22.webp',
   '/galeri/galery23.webp',
   '/galeri/galery24.webp',
+  '/galeri/galery25.webp',
 ];
 
 export default function GaleriPage() {

@@ -11,22 +11,24 @@
   }
 }
 
-.glass-card {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(224, 242, 254, 0.9);
-  box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.08);
-}
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(224, 242, 254, 0.9);
+    box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.08);
+  }
 
-.glass-card-hover {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
+  .glass-card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
 
-.glass-card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 25px 50px -12px rgba(14, 165, 233, 0.18);
-  border-color: rgba(56, 189, 248, 0.6);
+  .glass-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 25px 50px -12px rgba(14, 165, 233, 0.18);
+    border-color: rgba(56, 189, 248, 0.6);
+  }
 }
 
 .text-gradient {

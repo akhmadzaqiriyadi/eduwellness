@@ -916,7 +916,7 @@ export default function EdukasiPage() {
             </div>
 
             {/* QUIT-LINE CALLOUT */}
-            <div className="lg:col-span-5 glass-card p-6 sm:p-8 rounded-3xl bg-emerald-600 text-white space-y-4 flex flex-col justify-between shadow-lg shadow-emerald-600/20">
+            <div className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white space-y-4 flex flex-col justify-between shadow-xl shadow-emerald-600/25 border border-emerald-500/30">
               <div className="space-y-2">
                 <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-white text-[11px] font-extrabold backdrop-blur-md">
                   Layanan Bantuan Resmi
