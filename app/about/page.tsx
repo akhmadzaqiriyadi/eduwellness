@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { 
@@ -16,16 +18,18 @@ import {
   Smartphone, 
   Award,
   Layers,
-  GraduationCap
+  GraduationCap,
+  FileCheck2,
+  Maximize2,
+  X,
+  ExternalLink,
+  Download
 } from 'lucide-react';
-import type { Metadata } from 'next';
-
-export const metadata: Metadata = {
-  title: 'About Us - EduWellness IoT Health Education',
-  description: 'Tentang EduWellness IoT Health Education: Visi, Misi, Tim Pengembang, Teknologi, dan Fitur Unggulan Pemantauan Kesehatan Siswa SMP N 1 Seyegan.',
-};
+import { useState } from 'react';
 
 export default function AboutPage() {
+  const [selectedCertificate, setSelectedCertificate] = useState<{ src: string; title: string } | null>(null);
+
   const teamMembers = [
     {
       name: 'Prima Mega Jaya, S.Pd',
@@ -91,6 +95,19 @@ export default function AboutPage() {
     'Shafaptya@gmail.com',
     'aqilaputrinabila217@gmail.com',
     'primamega22@gmail.com',
+  ];
+
+  const hkiPages = [
+    {
+      title: 'Surat Pencatatan Hak Cipta (Halaman 1)',
+      desc: 'Surat Pencatatan Ciptaan Resmi Kementerian Hukum dan Hak Asasi Manusia RI.',
+      src: '/sertifikat_hki_page1.webp',
+    },
+    {
+      title: 'Lampiran Rincian Hak Cipta (Halaman 2)',
+      desc: 'Lampiran data pemegang hak cipta, judul ciptaan, dan rincian pencipta EduWellness.',
+      src: '/sertifikat_hki_page2.webp',
+    },
   ];
 
   return (
@@ -224,6 +241,86 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* SERTIFIKAT HAK KEKAYAAN INTELEKTUAL (HKI) SECTION */}
+      <section className="glass-card p-6 sm:p-10 rounded-3xl bg-white border-amber-200/80 shadow-lg shadow-amber-500/5 space-y-6 sm:space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-amber-100 pb-5">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-black">
+              <FileCheck2 className="w-4 h-4 text-amber-600 shrink-0" />
+              <span>Sertifikasi & Legalitas Resmi</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
+              Sertifikat Hak Kekayaan Intelektual (HKI)
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600">
+              Surat Pencatatan Ciptaan Resmi dari Kementerian Hukum dan Hak Asasi Manusia Republik Indonesia
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 self-start sm:self-center">
+            <span className="px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Terdaftar & Dilindungi
+            </span>
+          </div>
+        </div>
+
+        {/* 2 PAGES OF HKI CERTIFICATE */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          {hkiPages.map((page, idx) => (
+            <div 
+              key={idx} 
+              className="glass-card p-4 sm:p-5 rounded-3xl bg-slate-50 border-amber-100 space-y-3.5 flex flex-col justify-between hover:shadow-xl hover:border-amber-300 transition-all group"
+            >
+              <div 
+                className="relative aspect-[1/1.414] w-full rounded-2xl overflow-hidden bg-white shadow-md border border-slate-200 cursor-pointer"
+                onClick={() => setSelectedCertificate({ src: page.src, title: page.title })}
+              >
+                <Image
+                  src={page.src}
+                  alt={page.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-contain group-hover:scale-102 transition-transform duration-500 p-2"
+                />
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+                  <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900/80 backdrop-blur-md text-white text-xs font-extrabold px-4 py-2 rounded-full flex items-center gap-1.5 shadow-lg border border-white/20">
+                    <Maximize2 className="w-4 h-4" /> Perbesar Sertifikat
+                  </span>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <h3 className="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
+                  {page.title}
+                </h3>
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  {page.desc}
+                </p>
+              </div>
+
+              <div className="pt-2 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCertificate({ src: page.src, title: page.title })}
+                  className="w-full py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm transition-all"
+                >
+                  <Maximize2 className="w-3.5 h-3.5" /> Lihat Detail
+                </button>
+                <a
+                  href={page.src}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
+                  title="Buka File Asli di Tab Baru"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* TIM PENGEMBANG */}
       <section className="space-y-6 sm:space-y-8">
         <div className="text-center space-y-2">
@@ -332,7 +429,7 @@ export default function AboutPage() {
                 href={`mailto:${email}`}
                 className="block text-xs font-bold text-sky-600 hover:text-sky-700 transition-colors truncate"
               >
-                ✉️ {email}
+                {email}
               </a>
             ))}
           </div>
@@ -347,7 +444,45 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* HKI CERTIFICATE FULLSCREEN MODAL */}
+      {selectedCertificate && (
+        <div 
+          className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4"
+          onClick={() => setSelectedCertificate(null)}
+        >
+          <div className="relative max-w-4xl w-full max-h-[95vh] flex flex-col items-center">
+            <button
+              onClick={() => setSelectedCertificate(null)}
+              className="absolute -top-12 right-0 text-white hover:text-amber-300 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-all"
+              aria-label="Tutup Tampilan"
+            >
+              <X className="w-6 h-6" />
+            </button>
+            <div className="relative w-full aspect-[1/1.414] max-h-[80vh] rounded-2xl overflow-hidden shadow-2xl bg-white border border-white/20">
+              <Image
+                src={selectedCertificate.src}
+                alt={selectedCertificate.title}
+                fill
+                className="object-contain p-2"
+                priority
+              />
+            </div>
+            <div className="text-center text-white text-xs sm:text-sm font-medium mt-3 bg-slate-900/80 px-5 py-2 rounded-full border border-white/10 flex items-center gap-3">
+              <span>{selectedCertificate.title}</span>
+              <a
+                href={selectedCertificate.src}
+                target="_blank"
+                rel="noreferrer"
+                className="text-amber-400 hover:text-amber-300 underline font-bold flex items-center gap-1"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <span>Buka Dokumen</span> <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }
-

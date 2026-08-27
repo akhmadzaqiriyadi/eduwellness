@@ -191,6 +191,13 @@ export default function EdukasiPage() {
 
       {/* CATEGORY TAB NAVIGATION - SWIPEABLE HORIZONTAL SCROLL ON MOBILE */}
       <div className="flex items-center gap-2 p-2 rounded-2xl sm:rounded-full glass-card border border-sky-100 max-w-4xl mx-auto bg-white overflow-x-auto no-scrollbar py-2.5 px-3">
+        <Link
+          href="/suhu-detak-jantung"
+          className="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-extrabold shrink-0 transition-all text-slate-600 hover:text-rose-600 hover:bg-rose-50"
+        >
+          <Activity className="w-4 h-4 text-rose-500" /> Suhu & Detak Jantung
+        </Link>
+
         <button
           onClick={() => setActiveTab('pola-makan')}
           className={`flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-extrabold shrink-0 transition-all ${

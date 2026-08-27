@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { LogOut, Crown, Menu, X, Home, Info, BookOpen, Activity, Sparkles, History, UserCheck, LogIn, UserPlus, User, ChevronDown, Images } from 'lucide-react';
+import { LogOut, Crown, Menu, X, Home, Info, BookOpen, Activity, Sparkles, History, UserCheck, LogIn, UserPlus, User, ChevronDown, Images, Thermometer } from 'lucide-react';
 import { useEffect, useState, useRef } from 'react';
 import { getCurrentSession, clearSession, UserSession } from '@/lib/auth';
 
@@ -41,6 +41,7 @@ export default function Navbar() {
 
   const navLinks = [
     { href: '/', label: 'Beranda', icon: Home },
+    { href: '/suhu-detak-jantung', label: 'Suhu & Detak Jantung', icon: Thermometer },
     { href: '/edukasi', label: 'Edukasi Kesehatan', icon: BookOpen },
     { href: '/dashboard', label: 'Status Live', icon: Activity },
     { href: '/rekomendasi', label: 'Rekomendasi', icon: Sparkles },
@@ -250,7 +251,7 @@ export default function Navbar() {
                         ? 'bg-amber-50 border-amber-200 text-amber-700' 
                         : 'bg-sky-50 border-sky-200 text-sky-700'
                     }`}>
-                      {session.role === 'admin' ? '👑 Admin' : `👤 ${session.name}`}
+                      {session.role === 'admin' ? 'Admin' : session.name}
                     </span>
                   </div>
 
